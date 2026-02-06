@@ -5,8 +5,8 @@ include $(TOPDIR)/rules.mk
 ARCH:=arm
 BOARD:=mediatek
 BOARDNAME:=MediaTek Ralink ARM
-SUBTARGETS:=mt7986 mt7981
-FEATURES:=squashfs nand emmc ramdisk fpu
+SUBTARGETS:=mt7622 mt7623 mt7629 mt7986 mt7981 mt7988 mt7987
+FEATURES:=squashfs nand ramdisk fpu emmc
 
 KERNEL_PATCHVER:=5.4
 KERNEL_TESTING_PATCHVER:=5.4

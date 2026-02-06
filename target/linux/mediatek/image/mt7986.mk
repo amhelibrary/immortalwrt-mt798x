@@ -1,15 +1,5 @@
 KERNEL_LOADADDR := 0x48080000
 
-MT7986_USB_PKGS := automount blkid blockdev fdisk \
-    kmod-nls-cp437 kmod-nls-iso8859-1 kmod-usb2 kmod-usb3 \
-    luci-app-usb-printer luci-i18n-usb-printer-zh-cn \
-    kmod-usb-net-rndis usbutils
-
-MT7986_WWAN_PKGS := wwan uqmi modemmanager \
-    luci-proto-modemmanager luci-proto-qmi \
-    kmod-usb-net-cdc-ether kmod-usb-net-cdc-mbim kmod-usb-net-cdc-ncm \
-    kmod-usb-serial-option kmod-usb-serial-qualcomm
-
 define Device/mt7986a-ax6000-spim-nor-rfb
   DEVICE_VENDOR := MediaTek
   DEVICE_MODEL := mt7986a-ax6000-spim-nor-rfb
@@ -82,6 +72,32 @@ define Device/mt7986a-ax6000-emmc-rfb
   IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
 endef
 TARGET_DEVICES += mt7986a-ax6000-emmc-rfb
+
+define Device/mt7986a-ax7800-emmc-rfb
+  DEVICE_VENDOR := MediaTek
+  DEVICE_MODEL := mt7986a-ax7800-emmc-rfb
+  DEVICE_DTS := mt7986a-emmc-rfb
+  DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
+  SUPPORTED_DEVICES := mediatek,mt7986a-emmc-rfb
+  DEVICE_PACKAGES := mkf2fs e2fsprogs blkid blockdev losetup kmod-fs-ext4 \
+		     kmod-mmc kmod-fs-f2fs kmod-fs-vfat kmod-nls-cp437 \
+		     kmod-nls-iso8859-1
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+endef
+TARGET_DEVICES += mt7986a-ax7800-emmc-rfb
+
+define Device/mt7986a-ax5400-emmc-rfb
+  DEVICE_VENDOR := MediaTek
+  DEVICE_MODEL := mt7986a-ax5400-emmc-rfb
+  DEVICE_DTS := mt7986a-emmc-rfb
+  DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
+  SUPPORTED_DEVICES := mediatek,mt7986a-emmc-rfb
+  DEVICE_PACKAGES := mkf2fs e2fsprogs blkid blockdev losetup kmod-fs-ext4 \
+                     kmod-mmc kmod-fs-f2fs kmod-fs-vfat kmod-nls-cp437 \
+                     kmod-nls-iso8859-1
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+endef
+TARGET_DEVICES += mt7986a-ax5400-emmc-rfb
 
 define Device/mt7986a-ax6000-2500wan-spim-nor-rfb
   DEVICE_VENDOR := MediaTek
@@ -182,6 +198,23 @@ define Device/mt7986a-ax7800-spim-nand-rfb
 endef
 TARGET_DEVICES += mt7986a-ax7800-spim-nand-rfb
 
+define Device/mt7986a-ax5400-spim-nand-rfb
+  DEVICE_VENDOR := MediaTek
+  DEVICE_MODEL := mt7986a-ax5400-spim-nand-rfb (SPI-NAND,UBI)
+  DEVICE_DTS := mt7986a-spim-nand-rfb
+  DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
+  SUPPORTED_DEVICES := mediatek,mt7986a-spim-snand-rfb
+  UBINIZE_OPTS := -E 5
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  IMAGE_SIZE := 65536k
+  KERNEL_IN_UBI := 1
+  IMAGES += factory.bin
+  IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+endef
+TARGET_DEVICES += mt7986a-ax5400-spim-nand-rfb
+
 define Device/mt7986a-ax7800-2500wan-spim-nor-rfb
   DEVICE_VENDOR := MediaTek
   DEVICE_MODEL := mt7986a-ax7800-2500wan-spim-nor-rfb
@@ -207,6 +240,23 @@ define Device/mt7986a-ax7800-2500wan-spim-nand-rfb
   IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
 endef
 TARGET_DEVICES += mt7986a-ax7800-2500wan-spim-nand-rfb
+
+define Device/mt7986a-ax5400-2500wan-spim-nand-rfb
+  DEVICE_VENDOR := MediaTek
+  DEVICE_MODEL := mt7986a-ax5400-2500wan-spim-nand-rfb (SPI-NAND,UBI)
+  DEVICE_DTS := mt7986a-2500wan-spim-nand-rfb
+  DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
+  SUPPORTED_DEVICES := mediatek,mt7986a-2500wan-spim-snand-rfb
+  UBINIZE_OPTS := -E 5
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  IMAGE_SIZE := 65536k
+  KERNEL_IN_UBI := 1
+  IMAGES += factory.bin
+  IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+endef
+TARGET_DEVICES += mt7986a-ax5400-2500wan-spim-nand-rfb
 
 define Device/mt7986b-ax6000-spim-nor-rfb
   DEVICE_VENDOR := MediaTek
@@ -364,191 +414,58 @@ define Device/mediatek_mt7986-fpga-ubi
 endef
 TARGET_DEVICES += mediatek_mt7986-fpga-ubi
 
-define Device/xiaomi_redmi-router-ax6000
-  DEVICE_VENDOR := Xiaomi
-  DEVICE_MODEL := Redmi Router AX6000
-  DEVICE_DTS := mt7986a-xiaomi-redmi-router-ax6000
+define Device/mt7986a-ax6000-spim-nand-rfb-sb
+  DEVICE_VENDOR := MediaTek
+  DEVICE_MODEL := mt7986a-ax6000-spim-nand-rfb-sb (SPI-NAND,UBI)
+  DEVICE_DTS := mt7986a-spim-nand-rfb
   DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
-  DEVICE_PACKAGES := kmod-leds-ws2812b
-  SUPPORTED_DEVICES := xiaomi,redmi-router-ax6000
-  UBINIZE_OPTS := -E 5
-  BLOCKSIZE := 128k
-  PAGESIZE := 2048
-  IMAGE_SIZE := 112640k
-  KERNEL_IN_UBI := 1
-  IMAGES += factory.bin
-  IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
-  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
-endef
-TARGET_DEVICES += xiaomi_redmi-router-ax6000
-
-define Device/xiaomi_redmi-router-ax6000-stock
-  DEVICE_VENDOR := Xiaomi
-  DEVICE_MODEL := Redmi Router AX6000 (stock layout)
-  DEVICE_DTS := mt7986a-xiaomi-redmi-router-ax6000-stock
-  DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
-  DEVICE_PACKAGES := kmod-leds-ws2812b
-  SUPPORTED_DEVICES := xiaomi,redmi-router-ax6000-stock
-  UBINIZE_OPTS := -E 5
-  BLOCKSIZE := 128k
-  PAGESIZE := 2048
-  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
-endef
-TARGET_DEVICES += xiaomi_redmi-router-ax6000-stock
-
-define Device/BPI-R3MINI-NAND
-  DEVICE_VENDOR := Banana Pi
-  DEVICE_MODEL := Banana Pi R3MINI
-  DEVICE_TITLE := MTK7986a BPI R3MINI NAND
-  DEVICE_DTS := mt7986a-bananapi-bpi-r3mini-nand
-  DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
-  DEVICE_PACKAGES := $(MT7986_USB_PKGS) $(MT7986_WWAN_PKGS) \
-        kmod-phy-air-en8811h bpir3_mini-properties pciutils
-  SUPPORTED_DEVICES := bananapi,bpi-r3mini
+  SUPPORTED_DEVICES := mediatek,mt7986a-spim-snand-rfb
+  DEVICE_PACKAGES := uboot-envtools dmsetup
   UBINIZE_OPTS := -E 5
   BLOCKSIZE := 128k
   PAGESIZE := 2048
   IMAGE_SIZE := 65536k
   KERNEL_IN_UBI := 1
   IMAGES += factory.bin
-  IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
-  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+  IMAGE/factory.bin := append-ubi \
+	rootfs=$$$$(IMAGE_ROOTFS)-hashed-$$(firstword $$(DEVICE_DTS)) | check-size $$$$(IMAGE_SIZE)
+  IMAGE/sysupgrade.bin := sysupgrade-tar \
+	rootfs=$$$$(IMAGE_ROOTFS)-hashed-$$(firstword $$(DEVICE_DTS)) | append-metadata
+  FIT_KEY_DIR := $(TOPDIR)/../../keys
+  FIT_KEY_NAME := fit_key
+  ANTI_ROLLBACK_TABLE := $(TOPDIR)/../../fw_ar_table.xml
+  AUTO_AR_CONF := $(TOPDIR)/../../auto_ar_conf.mk
+  HASHED_BOOT_DEVICE := 253:0
+  BASIC_KERNEL_CMDLINE := console=ttyS0,115200n1 rootfstype=squashfs loglevel=8
+  KERNEL = append-opteenode $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb | \
+	   kernel-bin | lzma | squashfs-hashed | fw-ar-ver | \
+	   fit-sign lzma $$(KDIR)/image-sb-$$(firstword $$(DEVICE_DTS)).dtb
+  KERNEL_INITRAMFS =
 endef
-TARGET_DEVICES += BPI-R3MINI-NAND
+TARGET_DEVICES += mt7986a-ax6000-spim-nand-rfb-sb
 
-define Device/BPI-R3MINI-NAND-110M
-  DEVICE_VENDOR := Banana Pi
-  DEVICE_MODEL := Banana Pi R3MINI
-  DEVICE_TITLE := MTK7986a BPI R3MINI NAND 110M Layout
-  DEVICE_DTS := mt7986a-bananapi-bpi-r3mini-nand-110m
+define Device/mt7986a-ax6000-emmc-rfb-sb
+  DEVICE_VENDOR := MediaTek
+  DEVICE_MODEL := mt7986a-ax6000-emmc-rfb-sb
+  DEVICE_DTS := mt7986a-emmc-rfb
   DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
-  DEVICE_PACKAGES := $(MT7986_USB_PKGS) $(MT7986_WWAN_PKGS) \
-        kmod-phy-air-en8811h bpir3_mini-properties pciutils
-  SUPPORTED_DEVICES := bananapi,bpi-r3mini
-  UBINIZE_OPTS := -E 5
-  BLOCKSIZE := 128k
-  PAGESIZE := 2048
-  IMAGE_SIZE := 110592k
-  KERNEL_IN_UBI := 1
-  IMAGES += factory.bin
-  IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
-  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+  SUPPORTED_DEVICES := mediatek,mt7986a-emmc-rfb
+  DEVICE_PACKAGES := mkf2fs e2fsprogs blkid blockdev losetup kmod-fs-ext4 \
+		     kmod-mmc kmod-fs-f2fs kmod-fs-vfat kmod-nls-cp437 \
+		     kmod-nls-iso8859-1 kmod-loop uboot-envtools dmsetup
+  IMAGE/sysupgrade.bin := sysupgrade-tar \
+	rootfs=$$$$(IMAGE_ROOTFS)-hashed-$$(firstword $$(DEVICE_DTS)) | append-metadata
+  FIT_KEY_DIR := $(TOPDIR)/../../keys
+  FIT_KEY_NAME := fit_key
+  ANTI_ROLLBACK_TABLE := $(TOPDIR)/../../fw_ar_table.xml
+  AUTO_AR_CONF := $(TOPDIR)/../../auto_ar_conf.mk
+  BASIC_KERNEL_CMDLINE := console=ttyS0,115200n1 rootfstype=squashfs,f2fs loglevel=8
+  KERNEL = append-opteenode $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb | \
+	   kernel-bin | lzma | squashfs-hashed | fw-ar-ver | \
+	   fit-sign lzma $$(KDIR)/image-sb-$$(firstword $$(DEVICE_DTS)).dtb
+  KERNEL_INITRAMFS =
 endef
-TARGET_DEVICES += BPI-R3MINI-NAND-110M
+TARGET_DEVICES += mt7986a-ax6000-emmc-rfb-sb
 
-define Device/BPI-R3MINI-EMMC
-  DEVICE_VENDOR := Banana Pi
-  DEVICE_MODEL := Banana Pi R3MINI
-  DEVICE_TITLE := MTK7986a BPI R3MINI EMMC
-  DEVICE_DTS := mt7986a-bananapi-bpi-r3mini-emmc
-  DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
-  DEVICE_PACKAGES := $(MT7986_USB_PKGS) $(MT7986_WWAN_PKGS) \
-        kmod-phy-air-en8811h bpir3_mini-properties pciutils \
-        f2fsck losetup mkf2fs f2fs-tools kmod-fs-f2fs kmod-mmc
-  SUPPORTED_DEVICES := bananapi,bpi-r3mini-emmc
-  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
-endef
-TARGET_DEVICES += BPI-R3MINI-EMMC
-
-define Device/jdcloud_re-cp-03
-  DEVICE_VENDOR := JDCloud
-  DEVICE_MODEL := RE-CP-03
-  DEVICE_DTS := mt7986a-jdcloud-re-cp-03
-  DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
-  SUPPORTED_DEVICES := jdcloud,re-cp-03
-  DEVICE_PACKAGES := blkid blockdev fdisk f2fsck mkf2fs losetup \
-	kmod-mmc kmod-nls-cp437 kmod-nls-iso8859-1
-  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
-endef
-TARGET_DEVICES += jdcloud_re-cp-03
-
-define Device/netcore_n60
-  DEVICE_VENDOR := Netcore
-  DEVICE_MODEL := N60
-  DEVICE_DTS := mt7986a-netcore-n60
-  DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
-  SUPPORTED_DEVICES := netcore,n60
-  UBINIZE_OPTS := -E 5
-  BLOCKSIZE := 128k
-  PAGESIZE := 2048
-  KERNEL_IN_UBI := 1
-  IMAGES += factory.bin
-  IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
-  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
-endef
-TARGET_DEVICES += netcore_n60
-
-define Device/glinet_gl-mt6000
-   DEVICE_VENDOR := GL.iNet
-   DEVICE_MODEL := GL-MT6000
-   DEVICE_DTS := mt7986a-glinet-gl-mt6000
-   DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
-   DEVICE_PACKAGES := $(MT7986_USB_PKGS) f2fsck losetup mkf2fs kmod-fs-f2fs kmod-mmc
-   IMAGES += factory.bin
-   IMAGE/factory.bin := append-kernel | pad-to 32M | append-rootfs
-   IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
-endef
-TARGET_DEVICES += glinet_gl-mt6000
-
-define Device/ruijie-rg-x60-pro-stock
-  DEVICE_VENDOR := Ruijie
-  DEVICE_MODEL := Ruijie RG-X60 Pro (Stock)
-  DEVICE_DTS := mt7986a-ruijie-rg-x60-pro-stock
-  DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
-  SUPPORTED_DEVICES := ruijie,rg-x60-pro-stock
-  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
-endef
-TARGET_DEVICES += ruijie-rg-x60-pro-stock
-
-define Device/ruijie-rg-x60-pro
-  DEVICE_VENDOR := Ruijie
-  DEVICE_MODEL := Ruijie RG-X60 Pro
-  DEVICE_DTS := mt7986a-ruijie-rg-x60-pro
-  DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
-  SUPPORTED_DEVICES := ruijie,rg-x60-pro
-  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
-endef
-TARGET_DEVICES += ruijie-rg-x60-pro
-
-define Device/tplink_tl-common
-    DEVICE_VENDOR := TP-Link
-    DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
-    DEVICE_PACKAGES := $(MT7986_USB_PKGS)
-    UBINIZE_OPTS := -E 5
-    BLOCKSIZE := 128k
-    PAGESIZE := 2048
-    KERNEL_IN_UBI := 1
-    IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
-endef
-
-define Device/tplink_tl-xdr6086
-    DEVICE_MODEL := TL-XDR6086
-    DEVICE_DTS := mt7986a-tl-xdr6086
-    $(call Device/tplink_tl-common)
-endef
-TARGET_DEVICES += tplink_tl-xdr6086
-
-define Device/tplink_tl-xdr6088
-    DEVICE_MODEL := TL-XDR6088
-    DEVICE_DTS := mt7986a-tl-xdr6088
-    $(call Device/tplink_tl-common)
-endef
-TARGET_DEVICES += tplink_tl-xdr6088
-
-define Device/zyxel_ex5700
-    DEVICE_VENDOR := Zyxel
-    DEVICE_MODEL := EX5700
-    DEVICE_DTS := mt7986a-zyxel-ex5700
-    SUPPORTED_DEVICES := zyxel,ex5700
-    DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
-    DEVICE_PACKAGES := $(MT7986_USB_PKGS)
-    UBINIZE_OPTS := -E 5
-    BLOCKSIZE := 256k
-    PAGESIZE := 4096
-    IMAGE_SIZE := 485888k
-    KERNEL_IN_UBI := 1
-    IMAGES += factory.bin
-    IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
-    IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
-endef
-TARGET_DEVICES += zyxel_ex5700
+DEFAULT_DEVICE_VARS += FIT_KEY_DIR FIT_KEY_NAME ANTI_ROLLBACK_TABLE AUTO_AR_CONF \
+	HASHED_BOOT_DEVICE BASIC_KERNEL_CMDLINE
